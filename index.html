@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Rock Paper Scissors</title>
+       
+    </head>
+    <body>
+    </body>
+    <script>
+       let rock = 0;
+       let paper = 1;
+       let scissors = 2;
+       let getComputerChoice = Math.floor(Math.random() * 3);
+       let getHumanChoice = prompt("Rock, Paper, or Scissors?");
+       if (getComputerChoice == rock && getHumanChoice == "rock") {
+            console.log("Computer chose rock! It's a draw!");
+       }
+       else if (getComputerChoice == rock && getHumanChoice == "paper") {
+        console.log("Computer chose rock! You win!");
+       }
+       else if (getComputerChoice == rock && getHumanChoice == "scissors") {
+        console.log("Computer chose rock! You lose!");
+       }
+       else if (getComputerChoice == paper && getHumanChoice == "rock") {
+        console.log("Computer chose paper! You lose!");
+       }
+       else if (getComputerChoice == paper && getHumanChoice == "paper") {
+        console.log("Computer chose paper! It's a draw!");
+       }
+       else if (getComputerChoice == paper && getHumanChoice == "scissors") {
+        console.log("Computer chose paper! You win!");
+       }
+       else if (getComputerChoice == scissors && getHumanChoice == "rock") {
+        console.log("Computer chose scissors! You win!");
+       }
+       else if (getComputerChoice == scissors && getHumanChoice == "paper") {
+        console.log("Computer chose scissors! You lose!");
+       }
+       else if (getComputerChoice === scissors && getHumanChoice == "scissors") {
+        console.log("Computer chose scissors! It's a draw!");
+       }
+    </script>
+</html>
