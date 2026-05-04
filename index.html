@@ -6,39 +6,79 @@
        
     </head>
     <body>
+        <button type="button" class="button" value="rock">Rock</button>
+        <button type="button" class="button" value="paper">Paper</button>
+        <button type="button" class="button" value="scissors">Scissors</button>
+        <div id="round-result"></div>
+        <div>Player Score:
+            <div id="player-score">0</div>
+        </div>
+        <div>Computer Score: 
+            <div id="computer-score">0</div>
+        </div>
+        <div id="final-score"></div>
     </body>
     <script>
        let rock = 0;
        let paper = 1;
        let scissors = 2;
+       let playerScore = 0;
+       let computerScore = 0;
+       let buttons = document.querySelectorAll(".button");
+       buttons.forEach(button => {
+       button.addEventListener("click", (event) => {
+       let getHumanChoice = event.target.value;
        let getComputerChoice = Math.floor(Math.random() * 3);
-       let getHumanChoice = prompt("Rock, Paper, or Scissors?");
+       let displayPlayerScore = document.getElementById("player-score");
+       let displayComputerScore = document.getElementById("computer-score");
+       let roundResult = document.getElementById("round-result");
+        console.log("Computer Score: " + displayComputerScore);
        if (getComputerChoice == rock && getHumanChoice == "rock") {
-            console.log("Computer chose rock! It's a draw!");
+            roundResult.textContent = "Computer chose rock! It's a draw!";
        }
        else if (getComputerChoice == rock && getHumanChoice == "paper") {
-        console.log("Computer chose rock! You win!");
+        roundResult.textContent = "Computer chose rock! You win!";
+        displayPlayerScore.textContent = ++playerScore;
        }
        else if (getComputerChoice == rock && getHumanChoice == "scissors") {
-        console.log("Computer chose rock! You lose!");
+        roundResult.textContent = "Computer chose rock! You lose!";
+        displayComputerScore.textContent = ++computerScore;
        }
        else if (getComputerChoice == paper && getHumanChoice == "rock") {
-        console.log("Computer chose paper! You lose!");
+        roundResult.textContent = "Computer chose paper! You lose!";
+        displayComputerScore.textContent = ++computerScore;
        }
        else if (getComputerChoice == paper && getHumanChoice == "paper") {
-        console.log("Computer chose paper! It's a draw!");
+        roundResult.textContent = "Computer chose paper! It's a draw!";
        }
        else if (getComputerChoice == paper && getHumanChoice == "scissors") {
-        console.log("Computer chose paper! You win!");
+        roundResult.textContent = "Computer chose paper! You win!";
+        displayPlayerScore.textContent = ++playerScore;
        }
        else if (getComputerChoice == scissors && getHumanChoice == "rock") {
-        console.log("Computer chose scissors! You win!");
+        roundResult.textContent = "Computer chose scissors! You win!";
+        displayPlayerScore.textContent = ++playerScore;
        }
        else if (getComputerChoice == scissors && getHumanChoice == "paper") {
-        console.log("Computer chose scissors! You lose!");
+        roundResult.textContent = "Computer chose scissors! You lose!";
+        displayComputerScore.textContent = ++computerScore;
        }
        else if (getComputerChoice === scissors && getHumanChoice == "scissors") {
-        console.log("Computer chose scissors! It's a draw!");
+        roundResult.textContent = "Computer chose scissors! It's a draw!";
        }
+       let finalScore = document.getElementById("final-score");
+       let scoreCounter = document.createElement("div");
+       scoreCounter.classList.add("score-counter");
+       if(playerScore == 5){
+            scoreCounter.textContent = "Player wins!";
+       }
+       else if(computerScore == 5)
+       {
+            scoreCounter.textContent = "Computer wins!";
+       }
+       finalScore.appendChild(scoreCounter);
+       })
+    });
+       
     </script>
 </html>
